@@ -1,0 +1,92 @@
+/* ============================================
+   1. Diretivas do Tailwind (ordem importa!)
+   ============================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   2. Base global do projeto
+   ============================================ */
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-arena-950 text-arena-100 font-sans;
+        overflow-x: hidden;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    *:focus-visible {
+        @apply outline-none ring-2 ring-sangue-500 ring-offset-2 ring-offset-arena-950;
+    }
+}
+
+/* ============================================
+   3. Scrollbar personalizada
+   ============================================ */
+@layer utilities {
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: theme('colors.arena.900');
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: theme('colors.arena.700');
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+       background: theme('colors.arena.500');
+        }
+}
+
+
+/* ============================================
+   Estilos de impressão (comprovante)
+   ============================================ */
+@media print {
+    /* Esconde tudo */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostra só o card do token */
+    #card-token,
+    #card-token * {
+        visibility: visible;
+    }
+
+    /* Posiciona o card no topo da página */
+    #card-token {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        background: white !important;
+        color: black !important;
+    }
+
+        /* Ajusta cores pro papel (fundo branco, texto preto) */
+        #card-token * {
+            color: black !important;
+            background: transparent !important;
+            border-color: black !important;
+        }
+
+    /* Esconde os botões na impressão */
+    #card-btn-imprimir,
+    #card-btn-fechar {
+        display: none !important;
+    }
+}
