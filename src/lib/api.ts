@@ -99,4 +99,28 @@ export const api = {
     async getMeusTokensHoje(): Promise<TokenListItem[]> {
         return request<TokenListItem[]>('/api/Token/meus-tokens-hoje');
     },
+
+    async forgotPassword(email: string): Promise<{ message: string; resetToken?: string }> {
+        return request<{ message: string; resetToken?: string }>(
+            '/api/Auth/forgot-password',
+            {
+                method: 'POST',
+                body: JSON.stringify({ email }),
+            },
+        );
+    },
+
+    async resetPassword(
+        email: string,
+        token: string,
+        newPassword: string,
+    ): Promise<{ message: string }> {
+        return request<{ message: string }>('/api/Auth/reset-password', {
+            method: 'POST',
+            body: JSON.stringify({ email, token, newPassword }),
+        });
+    },
+
 };
+
+

@@ -24,7 +24,13 @@ export async function DashboardPage(): Promise<void> {
         return;
     }
 
+    // -- Guarda de role: só Caixa ou Admin podem ver esta tela --
     const user = session.getUser();
+    if (!user || (user.role !== 'Caixa' && user.role !== 'Admin')) {
+        session.clear();
+        navigate('/');
+        return;
+    }
 
     // -- Estado de carregamento --
     renderLoading(app, user?.name ?? 'caixa');
@@ -168,6 +174,9 @@ function renderDashboard(
 
           <!-- Card do token gerado (escondido por padrão) -->
         <div id="card-token" class="hidden mt-4 p-5 rounded-2xl bg-arena-900 border border-trofeu-500/40">
+            <p class="text-trofeu-500 text-xs uppercase tracking-wider text-center mb-3">
+            🎙️ RRPL 🎙️
+          </p>
           <p class="text-trofeu-500 text-xs uppercase tracking-wider text-center mb-3">
             ✅ Token gerado com sucesso
           </p>
