@@ -5,7 +5,7 @@
 // Usa sessionStorage: some quando a aba é fechada.
 // ============================================================
 
-import type { LoginResponse, TokenPayload, UserRole } from './types';
+import type { LoginResponse, UserRole } from './types';
 import { decodeToken } from './jwt';
 
 const KEY_TOKEN = 'auth_token';

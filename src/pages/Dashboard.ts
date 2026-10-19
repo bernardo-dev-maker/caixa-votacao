@@ -10,7 +10,7 @@ import { api, ApiError } from '../lib/api';
 import  { Input } from '../components/Input';
 import type { Pricing, SaldoCaixa, GerarTokenResponse, DailySummary, TokenListItem } from '../lib/types';
 import { Button } from '../components/Button';
-import { getDataLocalISO, formatarDataHora } from '../lib/data';
+import { getDataLocalISO } from '../lib/data';
 import { Modal } from '../components/Modal';
 
 export async function DashboardPage(): Promise<void> {

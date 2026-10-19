@@ -15,7 +15,7 @@ import type {
 } from './types';
 import { session } from './session';
 
-const API_URL = 'https://localhost:44381';
+const API_URL = 'https://votacao-api-production.up.railway.app';
 
 export class ApiError extends Error {
     status: number;
