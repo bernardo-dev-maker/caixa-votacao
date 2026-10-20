@@ -341,6 +341,7 @@ function renderDashboard(
                 year: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit',
+                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             });
             cardData.textContent = dataStr;
         }
@@ -362,6 +363,7 @@ function renderDashboard(
             year: 'numeric',
             hour: '2-digit',
             minute: '2-digit',
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         });
 
         if (cardCodigo) cardCodigo.textContent = item.token;
@@ -465,6 +467,7 @@ function renderDashboard(
             const hora = new Date(t.createdAt).toLocaleTimeString('pt-BR', {
                 hour: '2-digit',
                 minute: '2-digit',
+                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             });
 
             const statusCor = t.status === 'USED' ? 'text-erro-500' : 'text-sucesso-500';
