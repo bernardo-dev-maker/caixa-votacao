@@ -12,6 +12,8 @@ import type { Pricing, SaldoCaixa, GerarTokenResponse, DailySummary, TokenListIt
 import { Button } from '../components/Button';
 import { getDataLocalISO } from '../lib/data';
 import { Modal } from '../components/Modal';
+import html2canvas from 'html2canvas';
+
 
 export async function DashboardPage(): Promise<void> {
     const app = document.querySelector<HTMLDivElement>('#app');
@@ -582,12 +584,51 @@ function renderDashboard(
         cardToken?.classList.add('hidden');
     });
 
-    // Botão imprimir do card
+    // Botão imprimir/partilhar do card
     const btnImprimir = document.querySelector('#card-btn-imprimir');
 
-    btnImprimir?.addEventListener('click', () => {
-    
-        window.print();
+    btnImprimir?.addEventListener('click', async () => {
+        if (!cardToken) return;
+
+        try {
+            // 1. Transforma o card do token numa imagem (Canvas)
+            const canvas = await html2canvas(cardToken, {
+                backgroundColor: '#111827', // Cor de fundo (arena-900)
+                scale: 2, // Aumenta a qualidade da imagem
+            });
+
+            // 2. Converte o Canvas para um Blob (ficheiro de imagem)
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+
+                // 3. Cria o ficheiro para partilha
+                const file = new File([blob], 'recibo-token.png', { type: 'image/png' });
+
+                // 4. Verifica se o navegador suporta partilha de ficheiros
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Recibo do Token',
+                            text: 'Aqui está o seu recibo de votos da Liga de Rompimento.',
+                        });
+                    } catch (err) {
+                        console.log('Partilha cancelada ou falhou', err);
+                    }
+                } else {
+                    // 5. Fallback: Se não suportar partilha (ex: PC), faz o download
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = 'recibo-token.png';
+                    link.click();
+                }
+            }, 'image/png');
+
+        } catch (err) {
+            console.error('Erro ao gerar imagem do recibo', err);
+            // Fallback para impressão se a imagem falhar
+            window.print();
+        }
     });
 
     // Botão "Ver tokens gerados hoje"
