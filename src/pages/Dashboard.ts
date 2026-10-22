@@ -15,6 +15,7 @@ import { Modal } from '../components/Modal';
 import html2canvas from 'html2canvas';
 
 
+
 export async function DashboardPage(): Promise<void> {
     const app = document.querySelector<HTMLDivElement>('#app');
     if (!app) throw new Error('Elemento #app não foi encontrado');
@@ -464,10 +465,11 @@ function renderDashboard(
             item.className =
                 'w-full text-left p-3 rounded-xl bg-arena-800 hover:bg-arena-700 transition border border-arena-700';
 
-            const hora = new Date(t.createdAt).toLocaleTimeString('pt-BR', {
+            // Garante que o JavaScript entende que a data vem em UTC e converte para a hora da tua máquina
+            const isoCorrigido = t.createdAt.endsWith('Z') || t.createdAt.includes('+') || t.createdAt.includes('-', 10) ? t.createdAt : t.createdAt + 'Z';
+            const hora = new Date(isoCorrigido).toLocaleTimeString('pt-BR', {
                 hour: '2-digit',
                 minute: '2-digit',
-                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             });
 
             const statusCor = t.status === 'USED' ? 'text-erro-500' : 'text-sucesso-500';
