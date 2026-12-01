@@ -178,7 +178,7 @@ function renderDashboard(
           <!-- Card do token gerado (escondido por padrão) -->
         <div id="card-token" class="hidden mt-4 p-5 rounded-2xl bg-arena-900 border border-trofeu-500/40">
             <p class="text-trofeu-500 text-xs uppercase tracking-wider text-center mb-3">
-            🎙️ RRPL 🎙️
+            🎙️ BDC 🎙️
           </p>
           <p class="text-trofeu-500 text-xs uppercase tracking-wider text-center mb-3">
             ✅ Token gerado com sucesso
